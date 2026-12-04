@@ -3,6 +3,7 @@ import {
   Building2,
   CheckCircle2,
   Copy,
+  Download,
   HelpCircle,
   ListOrdered,
   Map as MapIcon,
@@ -111,6 +112,16 @@ export default function TrackingResults({
     }
   }
 
+  async function downloadReport() {
+    try {
+      const { downloadTrackingReport } = await import('../lib/reportPdf');
+      downloadTrackingReport({ barcode, events, nickname });
+      onToast('Tracking report downloaded.', 'success');
+    } catch {
+      onToast('Could not create the PDF report.', 'error');
+    }
+  }
+
   function findCurrentParcel() {
     setTab('map');
     setFocusCurrentToken((value) => value + 1);
@@ -159,6 +170,7 @@ export default function TrackingResults({
           <div className="flex flex-wrap items-center gap-2">
             <ActionButton icon={Copy} label="Copy" onClick={copyBarcode} />
             <ActionButton icon={Share2} label="Share" onClick={shareSummary} />
+            <ActionButton icon={Download} label="Download PDF" onClick={downloadReport} />
             <button
               type="button"
               onClick={findCurrentParcel}
